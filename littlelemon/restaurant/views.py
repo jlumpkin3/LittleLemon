@@ -1,5 +1,8 @@
+from rest_framework.decorators import permission_classes
+from rest_framework import generics
 from django.shortcuts import render
 from rest_framework.generics import DestroyAPIView, ListCreateAPIView, RetrieveUpdateAPIView
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
 
 from .models import Booking, Menu
@@ -23,3 +26,4 @@ class SingleMenuItemView(RetrieveUpdateAPIView, DestroyAPIView):
 class BookingViewSet(ModelViewSet):
     queryset = Booking.objects.all()
     serializer_class = BookingSerializer
+    permission_classes = [IsAuthenticated]
